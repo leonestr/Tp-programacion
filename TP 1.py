@@ -1,6 +1,7 @@
 
 import random
 
+
 caracteres = ["A", "B", "C", "D", "E", "0", "7"]
 
 caracteres_aleatorios = []
@@ -11,7 +12,6 @@ apuesta = 10
 
 opcion = None
 
-puntos_apuesta = 0
 
 mensaje_esperar = "Ingresá enter para continuar..."
 
@@ -32,7 +32,7 @@ while puntaje > 0:
         case "1":
             caracteres_aleatorios = []
 
-            for i in range(3):
+            for _ in range(3):
 
                 indice_random = random.randint(0, len(caracteres) - 1)
                 caracteres_aleatorios.append(caracteres[indice_random])
@@ -67,18 +67,18 @@ while puntaje > 0:
         case "2":
             print(f"su saldo es de: {puntaje}")
             
-            cambio_apuesta = int(input("¿cuantos puntos desea apostar?"))
-            if cambio_apuesta <= 0 or cambio_apuesta > puntaje:
-                print("no puede apostar mas puntos de los que tenes o puntos negativos: ")
+            cambio_apuesta = int(input("¿cuantos puntos desea apostar?: "))
+            while cambio_apuesta <= 0 or cambio_apuesta > puntaje:
+                print("No puede apostar más puntos de los que tiene o puntos negativos.")
                 cambio_apuesta = int(input("¿cuantos puntos desea apostar?: "))
-            else:
-                apuesta = cambio_apuesta
+
+            apuesta = cambio_apuesta
+            print(f"APUESTA CAMBIADA A: {apuesta}")
 
 
         case "3":
             print("SALIO DEL JUEGO")
-            print(F"SALDO FINAL:")
-            print(puntaje)
+            print(F"SALDO FINAL: {puntaje}")
             break
         case _:
             print("Opción inválida.")
